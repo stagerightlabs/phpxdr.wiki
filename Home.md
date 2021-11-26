@@ -8,7 +8,7 @@ Data Types
 * [Integer](integer)
 * [Unsigned Integer](unsigned-integer)
 * [Enumeration](enumeration)
-* Boolean
+* [Boolean](boolean)
 * Hyper Integer / Hyper Unsigned Integer
 * Floating Point
 * Double Precision Floating Point
