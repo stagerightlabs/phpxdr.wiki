@@ -12,7 +12,7 @@ Data Types
 * [Hyper Integer / Hyper Unsigned Integer](hyper)
 * [Floating Point](float)
 * [Double Precision Floating Point](double)
-* Fixed Length Opaque Data
+* [Fixed Length Opaque Data](fixed-opaque)
 * Variable Length Opaque Data
 * String
 * Fixed Length Array
