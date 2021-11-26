@@ -75,4 +75,5 @@ $remaining = $xdr->remaining();
 $isEmpty = $xdr->isEmpty();
 ```
 
+Attempting to traverse beyond the end of the buffer will keep the cursor at the final location in the buffer.  Likewise, attempting to move the cursor back below the beginning of the buffer will keep the cursor at position 0. 
  
