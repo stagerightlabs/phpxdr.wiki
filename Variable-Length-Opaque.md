@@ -9,7 +9,7 @@ use StageRightLabs\PhpXdr\XDR;
 $xdr = XDR::fresh()->write(hex2bin('12345678'), XDR::OPAQUE_VARIABLE);
 ```
 
-To decode a fixed length opaque value: 
+To decode a variable length opaque value: 
 
 ```php
 use StageRightLabs\PhpXdr\XDR;
