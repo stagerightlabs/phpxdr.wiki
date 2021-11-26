@@ -5,7 +5,7 @@ XDR, or External Data Representation, is a system for representing data structur
 This package provides tools for reading and writing XDR data types in PHP.  It offers a set of interfaces that can be used to allow your custom classes to be treated as XDR data types. 
 
 Data Types
-* Integer
+* [Integer](integer)
 * Unsigned Integer
 * Enumeration
 * Boolean
