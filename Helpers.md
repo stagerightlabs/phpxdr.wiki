@@ -68,6 +68,9 @@ $xdr->advance(4);
 // Move the cursor back 4 bytes
 $xdr->rewind(4);
 
+// Return to the beginning of the buffer
+$xdr->rewind();
+
 // Reveal the number of bytes remaining in the buffer after the current cursor position
 $remaining = $xdr->remaining();
 
