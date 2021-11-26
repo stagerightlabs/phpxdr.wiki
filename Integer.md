@@ -1,0 +1,1 @@
+An XDR integer is a signed integer between -2147483648 and 2147483647.
