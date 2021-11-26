@@ -21,3 +21,13 @@ Data Types
 
 
 The only data type in the spec that has not been implemented is Quadruple Precision Floating Point. However, if you would like to use this type in your project you can still do that by careful use of the other data types. 
+
+### An important note about numerical limitations in PHP
+
+The nature of the PHP language is such that there are some inherent limitations in place for handling large numbers.   Internally, PHP stores all integers as signed, and the largest signed integer available to you will be dependent on the platform you are running on.  To get around this you can either handle the raw binary values directly or you can make use of a package like [brick/math](https://github.com/brick/math) that does this for you and provides a methodology for performing numerical operations that exceed the limitations of integers in PHP. 
+
+From [the PHP manual](https://www.php.net/manual/en/language.types.integer.php):
+
+> PHP does not support unsigned integers. Integer size can be determined using the constant PHP_INT_SIZE, and maximum value using the constant PHP_INT_MAX since PHP 4.4.0 and PHP 5.0.5.
+
+> 64-bit platforms usually have a maximum value of about 9E18, except on Windows prior to PHP 7, where it was always 32 bit.
