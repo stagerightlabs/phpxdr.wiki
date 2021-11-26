@@ -10,13 +10,28 @@ use StageRightLabs\PhpXdr\XDR;
 $xdr = XDR::fresh()
 ```
 
-To create a new XDR instance from a base 16 string: 
+To create a new XDR instane from an existing string of bytes:
 
+```php
+use StageRightLabs\PhpXdr\XDR;
+
+$xdr = XDR::fromBytes($buffer);
+```
+
+To create a new XDR instance from a base 16 string: 
 
 ```php
 use StageRightLabs\PhpXdr\XDR;
 
 $xdr = XDR::fromBase16('0000002a');
+```
+
+To create a new XDR intance from a base 64 string: 
+
+```php
+use StageRightLabs\PhpXdr\XDR;
+
+$xdr = XDR::fromBase64('AAAAKg==');
 ```
 
 ### String Representation
