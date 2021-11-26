@@ -9,7 +9,7 @@ Data Types
 * [Unsigned Integer](unsigned-integer)
 * [Enumeration](enumeration)
 * [Boolean](boolean)
-* Hyper Integer / Hyper Unsigned Integer
+* [Hyper Integer / Hyper Unsigned Integer](hyper)
 * Floating Point
 * Double Precision Floating Point
 * Fixed Length Opaque Data
