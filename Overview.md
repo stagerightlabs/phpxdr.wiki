@@ -1,0 +1,23 @@
+XDR, or External Data Representation, is a system for representing data structures as bytes for transmission between systems. The [RFC 4506](https://datatracker.ietf.org/doc/html/rfc4506.html) spec defines a handful of data types that can be encoded and decoded as XDR.  These data types are very flexible and can be used to compose larger complex data types that still adhere to the spec. 
+
+This package provides tools for reading and writing XDR data types in PHP.  It offers a set of interfaces that can be used to allow custom classes to be treated as complex XDR data types. 
+
+Data Types
+* Integer
+* Unsigned Integer
+* Enumeration
+* Boolean
+* Hyper Integer / Hyper Unsigned Integer
+* Floating Point
+* Double Precision Floating Point
+* Fixed Length Opaque Data
+* Variable Length Opaque Data
+* String
+* Fixed Length Array
+* Variable Length Array
+* Structure
+* Discriminated Union
+* Void
+
+
+The only data type in the spec that has not been implemented is Quadruple Precision Floating Point. However, if you would like to use this type in your project you can still do that by careful use of the other data types. 
