@@ -16,7 +16,7 @@ use StageRightLabs\PhpXdr\XDR;
 $xdr = XDR::fresh()->write(3.1415, XDR::FLOAT);
 
 // Decode
-$int = $xdr->read(XDR::FLOAT); // ~3.1415
+$float = $xdr->read(XDR::FLOAT); // ~3.1415
 ```
 
 NB:  It is likely that you will run into precision errors when decoding floating point values: https://floating-point-gui.de/errors/comparison/
