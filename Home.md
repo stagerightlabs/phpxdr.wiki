@@ -7,7 +7,7 @@ This package provides tools for reading and writing XDR data types in PHP.  It o
 Data Types
 * [Integer](integer)
 * [Unsigned Integer](unsigned-integer)
-* Enumeration
+* [Enumeration](enumeration)
 * Boolean
 * Hyper Integer / Hyper Unsigned Integer
 * Floating Point
