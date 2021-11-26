@@ -10,6 +10,15 @@ use StageRightLabs\PhpXdr\XDR;
 $xdr = XDR::fresh()
 ```
 
+To create a new XDR instance from a base 16 string: 
+
+
+```php
+use StageRightLabs\PhpXdr\XDR;
+
+$xdr = XDR::fromBase16('0000002a');
+```
+
 ### String Representation
 
 To transmit the binary value you can either send it as is, or use a utility method to reveal the base 16 or base 64 representations of that binary string. 
@@ -20,10 +29,10 @@ use StageRightLabs\PhpXdr\XDR;
 $xdr = XDR::fresh()->write(42, XDR::INT);
 
 // Hex / Base 16
-$xdr->toBase16(); // "0000002a"
+$xdr->toBase16(); // '0000002a'
 
 // Base 64
-$xdr->toBase64(); // "AAAAKg=="
+$xdr->toBase64(); // 'AAAAKg=='
 
 // You can also access the underlying buffer directly:
 $xdr->buffer(); // a string containing the bytes of the buffer.
@@ -44,7 +53,7 @@ $xdr->advance(4);
 // Move the cursor back 4 bytes
 $xdr->rewind(4);
 
-// Reveal the number of bytes remaining in the buffer
+// Reveal the number of bytes remaining in the buffer after the current cursor position
 $remaining = $xdr->remaining();
 
 // Determine whether or not the buffer is empty
