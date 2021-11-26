@@ -1,4 +1,4 @@
-An `$xdr` object is a wrapper that manages a binary string buffer.  There are several utility methods available for working with that buffer.
+An XDR object is a wrapper that manages a binary string buffer.  There are several utility methods available for working with the underlying buffer directly.
 
 ### Instantiation
 
