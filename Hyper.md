@@ -1,4 +1,4 @@
-A "hyper" integer is a signed 64 bit value.   Hyper integers are allocated 8 bytes of storage in the XDR buffer.
+A "hyper" integer is a signed 64 bit value.   Hyper integers are allocated 8 bytes of storage in the XDR buffer, whereas regular integers are only allocated 4 bytes. 
 
 To encode a hyper integer:
 
