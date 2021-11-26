@@ -13,7 +13,7 @@ Data Types
 * [Floating Point](float)
 * [Double Precision Floating Point](double)
 * [Fixed Length Opaque Data](fixed-length-opaque)
-* Variable Length Opaque Data
+* [Variable Length Opaque Data](variable-length-opaque)
 * String
 * Fixed Length Array
 * Variable Length Array
