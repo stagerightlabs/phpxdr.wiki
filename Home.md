@@ -10,8 +10,8 @@ Data Types
 * [Enumeration](enumeration)
 * [Boolean](boolean)
 * [Hyper Integer / Hyper Unsigned Integer](hyper)
-* Floating Point
-* Double Precision Floating Point
+* [Floating Point](float)
+* [Double Precision Floating Point](double)
 * Fixed Length Opaque Data
 * Variable Length Opaque Data
 * String
