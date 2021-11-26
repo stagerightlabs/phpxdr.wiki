@@ -47,7 +47,7 @@ class RockPaperScissors implements XdrEnum
 
 ```
 
-You can encode an enumeration as XDR like so:
+To encode the enum as XDR:
 
 ```php
 use StageRightLabs\PhpXdr\XDR;
@@ -56,7 +56,7 @@ $rps = new RockPaperScissors(RockPaperScissors::PAPER);
 $xdr = XDR::fresh()->write($rps, XDR::ENUM);
 ```
 
-You can decode an enumeration like so: 
+To decode an XDR enum:
 
 ```php
 $rds = $xdr->read(XDR::ENUM, RockPaperScissors::class);
