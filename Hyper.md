@@ -26,7 +26,7 @@ use StageRightLabs\PhpXdr\XDR;
 // Encode
 $xdr = XDR::fresh()->write(42000000000, XDR::HYPER_UINT);
 ```
-To decode a hyper integer: 
+To decode a hyper unsigned integer: 
 
 ```php
 use StageRightLabs\PhpXdr\XDR;
