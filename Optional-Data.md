@@ -1,6 +1,6 @@
 An optional data type is a variation on a union.  The discriminator is a boolean.  When true the structure has some predefined value, when false the value is void. This is useful for times when business logic dictates that a value may either exist or be null. 
 
-To implement an optional data type, create a class that implements the `StageRightLabs\PhpXdr\Interfaces\XdrOptional` interface. This interface has five methods:
+To define an optional data type, create a class that implements the `StageRightLabs\PhpXdr\Interfaces\XdrOptional` interface. This interface has five methods:
 
 - `getXdrEvaluation(): bool`: The value of the discriminator, either true or false. 
 - `getXdrValue(): mixed`: The value that should be encoded when the discriminator is true.
