@@ -9,7 +9,7 @@ You can define your own XDR data type by creating a class that implements the `S
 
 When creating custom types it is your responsibility to ensure that the bytes are written in the correct order.  The spec prefers that the most significant byte be written first and the least significant byte be written last (aka [big endianness](https://en.wikipedia.org/wiki/Endianness)). It also requires that data be written in chunks of bytes that are divisible by four. Beyond that, you can interpret the bytes any way you would like. 
 
-For example:
+Imagine that we might want to create a version of a `Brick/Math` big integer that can be interpreted as XDR:
 
 ```php
 use Brick\Math\BigInteger;
