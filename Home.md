@@ -19,9 +19,10 @@ Data Types
 * [String](string)
 * [Fixed Length Array](fixed-length-array)
 * [Variable Length Array](variable-length-array)
-* Structure
+* [Structure](structure)
 * Discriminated Union
 * Void
+* Optional Data 
 
 
 The only data type in the spec that has not been implemented is Quadruple Precision Floating Point. However, if you would like to use this type in your project you can still do that with careful use of the tools provided. 
