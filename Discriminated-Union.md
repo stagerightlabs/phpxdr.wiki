@@ -7,7 +7,7 @@ The available value options are sometimes called "arms"; they can consist of any
 To implement a union, create a class that implements the `StageRightLabs\PhpXdr\Interfaces\XdrUnion` interface.  This interface has eight methods: 
 
 - `getXdrDiscriminator(): mixed`: Return the value of the discriminant. 
-- `static function getXdrDiscriminatorType(): string`: Return a string that represents the type of discriminant: XDR::INT, XDR::UINT, XDR::BOOL, or XDR::ENUM. 
+- `static function getXdrDiscriminatorType(): string`: Return a string that represents the type of discriminant: `XDR::INT`, `XDR::UINT`, `XDR::BOOL`, or `XDR::ENUM`. 
 - `isValidXdrDiscriminator(int $discriminator): bool`:  Determine whether or not a given value is a valid discriminator possibility.
 - `getXdrValue(): mixed`: Return the implied value of the union, aka the selected arm.
 - `getXdrValueType(): string`: A string that represents the data type of the implied value.   This can either be one of the primitive constants, or the name of a custom class that implements an XDR interface.
