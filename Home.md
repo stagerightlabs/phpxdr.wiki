@@ -18,7 +18,7 @@ Data Types
 * [Variable Length Opaque Data](variable-length-opaque)
 * [String](string)
 * [Fixed Length Array](fixed-length-array)
-* Variable Length Array
+* [Variable Length Array](variable-length-array)
 * Structure
 * Discriminated Union
 * Void
