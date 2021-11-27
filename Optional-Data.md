@@ -4,9 +4,9 @@ To implement an optional data type, create a class that implements the `StageRig
 
 - `getXdrEvaluation(): bool`: The value of the discriminator, either true or false. 
 - `getXdrValue(): mixed`: The value that should be encoded when the discriminator is true.
-- `static function getXdrValueType(): string`: A string that represents the data type of the implied value. This can either be one of the primitive constants, or the name of a custom class that implements an XDR interface.
-- `static function getXdrValueLength(): ?int`: If the value type requires a specified length, return that here. Otherwise return null.
-- `static function newFromXdr(bool $evaluation, mixed $value): static`; Create a new instance of the class from the discriminator and the decoded value. 
+- `static getXdrValueType(): string`: A string that represents the data type of the implied value. This can either be one of the primitive constants, or the name of a custom class that implements an XDR interface.
+- `static getXdrValueLength(): ?int`: If the value type requires a specified length, return that here. Otherwise return null.
+- `static newFromXdr(bool $evaluation, mixed $value): static`; Create a new instance of the class from the discriminator and the decoded value. 
 
 For example:
 
