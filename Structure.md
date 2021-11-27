@@ -1,6 +1,6 @@
 A structure (or 'struct') is a composite of primitive types that always takes the same form.  
 
-To implement a struct, create a class that implements the `StageRightLabs\PhpXdr\Interfaces\XdrStruct` interface.  This interface has two methods: 
+To define a struct, create a class that implements the `StageRightLabs\PhpXdr\Interfaces\XdrStruct` interface.  This interface has two methods: 
 
 - `toXdr(XDR &$xdr): void`: Use an XDR buffer to compose the data that makes up the structure. 
 - `static newFromXdr(XDR &$xdr): static`: Read data from an XDR buffer and return a new instance of the class. 
