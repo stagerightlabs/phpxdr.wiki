@@ -1,6 +1,6 @@
 An XDR array is a collection of XDR entities, much like you might see in any programming language. A fixed length array will always be assumed to have the specified count, no matter how many members the array actually has.  Every element of the array must be of the identical type. 
 
-To facilitate the conversion to and from XDR, this package requires that you wrap your array in a class object that implements the `StageRightLabs\PhpXdr\Interfaces\XdrArray` interface.  This interface has five methods: 
+To facilitate the conversion to and from XDR this package requires that you wrap your array in a class object that implements the `StageRightLabs\PhpXdr\Interfaces\XdrArray` interface.  This interface has five methods: 
 
 - `getXdrArray(): array`: Return the underlying array that contains the data of interest. 
 - `static getXdrFixedCount(): ?int`: Returns the intended fixed number of array elements.  Returning null indicates that this should be treated as a Variable Length array instead. 
