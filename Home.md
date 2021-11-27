@@ -30,6 +30,10 @@ The only data type in the spec that has not been implemented is Quadruple Precis
 
 A [typedef](typedef) is not a data type itself, but rather a means for creating custom data types from existing primitives. This is a common practice in strongly typed languages.  For our purposes it is also a very easy way to create custom data types that can be interpreted as XDR. 
 
+### Exceptions
+
+When reading or writing certain data types some validation will be performed.  If that validation fails an exception will be thrown, either an `InvalidArgumentException` or an `UnexpectedValueException`.  It may be beneficial to wrap your XDR calls in a `try {} catch {}` block, depending on what you are doing. 
+
 ### An important note about numerical limitations in PHP
 
 The nature of the PHP language is such that there are some inherent limitations in place when handling large numbers.   Internally, PHP stores all integers as signed, and the largest signed integer available to you will be dependent on the platform you are running on.  To get around this you can either handle the raw binary values directly or you can make use of a package like [brick/math](https://github.com/brick/math) that does this for you and provides a methodology for performing numerical operations that exceed the limitations of integers in PHP. 
