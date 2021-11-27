@@ -20,7 +20,7 @@ Data Types
 * [Fixed Length Array](fixed-length-array)
 * [Variable Length Array](variable-length-array)
 * [Structure](structure)
-* Discriminated Union
+* [Discriminated Union](discriminated-union)
 * [Void](void)
 * Optional Data 
 
