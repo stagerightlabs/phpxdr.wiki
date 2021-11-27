@@ -1,4 +1,4 @@
-An XDR array is a collection of XDR entities, much like you might see in any programming language. A fixed length array will always be allocated the requested number of bytes, no matter how long the length of the array in question.  Every element of the array must be of the identical type. 
+An XDR array is a collection of XDR entities, much like you might see in any programming language. A fixed length array will always be assumed to have the specified count, no matter how many members the array actually has.  Every element of the array must be of the identical type. 
 
 To facilitate the conversion to and from XDR, this package requires that you wrap your array in a class object that implements the `StageRightLabs\PhpXdr\Interfaces\XdrArray` interface.  This interface has five methods: 
 
