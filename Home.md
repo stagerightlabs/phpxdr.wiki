@@ -37,3 +37,5 @@ From [the PHP manual](https://www.php.net/manual/en/language.types.integer.php):
 > PHP does not support unsigned integers. Integer size can be determined using the constant PHP_INT_SIZE, and maximum value using the constant PHP_INT_MAX since PHP 4.4.0 and PHP 5.0.5.
 
 > 64-bit platforms usually have a maximum value of about 9E18, except on Windows prior to PHP 7, where it was always 32 bit.
+
+This package provides a [reference implementation](https://github.com/stagerightlabs/phpxdr/blob/df2ec11aa32ed44ca3c708b23766b4789e4f0993/tests/TypeDefTest.php) of a Brick/Math `BigInteger` class that can be interpreted as XDR.
