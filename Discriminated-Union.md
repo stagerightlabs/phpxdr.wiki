@@ -1,4 +1,8 @@
-A discriminated union is arguable the most useful XDR data structure, and also the hardest to understand. An XDR union consists of a 'discriminator' as well as a set of implied values.  The discriminant is used to determine which of those values the union represents.  It is only allocated four bytes - it can only be an integer, unsigned integer, boolean or an enum. The available value options are sometimes called "arms"; they can consist of any XDR data type. 
+A discriminated union is arguable the most useful XDR data structure, and also the hardest to understand. An XDR union consists of a 'discriminator' as well as a set of implied values.  
+
+The discriminant is used to determine which of those values the union represents.  It is only allocated four bytes - it can only be an integer, unsigned integer, boolean or an enum. 
+
+The available value options are sometimes called "arms"; they can consist of any XDR data type. 
 
 To implement a union, create a class that implements the `StageRightLabs\PhpXdr\Interfaces\XdrUnion` interface.  This interface has eight methods: 
 
