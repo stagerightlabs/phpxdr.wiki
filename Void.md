@@ -1,4 +1,4 @@
-A void represents null or an empty value. It is useful for certain edge cases that arise when creating composite data structures. 
+A void represents null or an empty value. In certain cases it can be useful to read or write a zero byte value when creating composite data structures. 
 
 To encode a void: 
 
