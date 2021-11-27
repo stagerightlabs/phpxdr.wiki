@@ -21,7 +21,7 @@ Data Types
 * [Variable Length Array](variable-length-array)
 * [Structure](structure)
 * Discriminated Union
-* Void
+* [Void](void)
 * Optional Data 
 
 
