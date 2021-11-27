@@ -32,7 +32,7 @@ A [typedef](typedef) is not a data type itself, but rather a means for creating 
 
 ### Exceptions
 
-When reading or writing certain data types some validation will be performed.  If that validation fails an exception will be thrown, either an `InvalidArgumentException` or an `UnexpectedValueException`.  It may be beneficial to wrap your XDR calls in a `try {} catch {}` block, depending on what you are doing. 
+When reading or writing certain data types some validation will be performed.  If that validation fails an exception will be thrown, either an `InvalidArgumentException` or an `UnexpectedValueException`.  It may be beneficial to wrap your XDR calls in a try/catch block, depending on what you are doing. 
 
 ### An important note about numerical limitations in PHP
 
