@@ -30,7 +30,7 @@ A typedef is not a data type itself, but rather a means for creating custom data
 
 ### An important note about numerical limitations in PHP
 
-The nature of the PHP language is such that there are some inherent limitations in place for handling large numbers.   Internally, PHP stores all integers as signed, and the largest signed integer available to you will be dependent on the platform you are running on.  To get around this you can either handle the raw binary values directly or you can make use of a package like [brick/math](https://github.com/brick/math) that does this for you and provides a methodology for performing numerical operations that exceed the limitations of integers in PHP. 
+The nature of the PHP language is such that there are some inherent limitations in place when handling large numbers.   Internally, PHP stores all integers as signed, and the largest signed integer available to you will be dependent on the platform you are running on.  To get around this you can either handle the raw binary values directly or you can make use of a package like [brick/math](https://github.com/brick/math) that does this for you and provides a methodology for performing numerical operations that exceed the limitations of integers in PHP. 
 
 From [the PHP manual](https://www.php.net/manual/en/language.types.integer.php):
 
