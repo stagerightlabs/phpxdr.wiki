@@ -47,7 +47,7 @@ class Characters implements XdrArray
 }
 ```
 
-To encode a fixed length array:
+To encode a variable length array:
 
 ```php
 use StageRightLabs\PhpXdr\XDR;
@@ -56,7 +56,7 @@ $characters = new Characters(['Hiro Protagonist', 'Y.T.', 'Juanita Marquez', 'NG
 $xdr = XDR::fresh()->write($characters, XDR::ARRAY_VARIABLE);
 ```
 
-To decode a fixed length array: 
+To decode a variable length array: 
 
 ```php
 $characters = $xdr->read(XDR::ARRAY_VARIABLE, Characters::class);
