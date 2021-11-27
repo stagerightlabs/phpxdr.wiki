@@ -4,7 +4,7 @@ The discriminant is used to determine which of those values the union represents
 
 The available value options are sometimes called "arms"; they can consist of any XDR data type. 
 
-To implement a union, create a class that implements the `StageRightLabs\PhpXdr\Interfaces\XdrUnion` interface.  This interface has eight methods: 
+To define a union, create a class that implements the `StageRightLabs\PhpXdr\Interfaces\XdrUnion` interface.  This interface has eight methods: 
 
 - `getXdrDiscriminator(): mixed`: Return the value of the discriminant. 
 - `static function getXdrDiscriminatorType(): string`: Return a string that represents the type of discriminant: `XDR::INT`, `XDR::UINT`, `XDR::BOOL`, or `XDR::ENUM`. 
