@@ -28,7 +28,7 @@ The only data type in the spec that has not been implemented is Quadruple Precis
 
 ### Typedefs
 
-A typedef is not a data type itself, but rather a means for creating custom data types from existing primitives. This is a common practice in strongly typed languages.  For our purposes it is also a very easy way to create custom data types that can be interpreted as XDR. 
+A [typedef](typedef) is not a data type itself, but rather a means for creating custom data types from existing primitives. This is a common practice in strongly typed languages.  For our purposes it is also a very easy way to create custom data types that can be interpreted as XDR. 
 
 ### An important note about numerical limitations in PHP
 
