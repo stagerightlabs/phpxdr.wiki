@@ -24,7 +24,7 @@ use StageRightLabs\PhpXdr\Interfaces\XdrUnion;
 
 class NameOrNumber implements XdrUnion
 {
-    public function getXdrDiscriminator(): mixed
+    public function getXdrDiscriminator(): int|bool|XdrEnum
     {
         return $this->type;
     }
@@ -53,12 +53,12 @@ class NameOrNumber implements XdrUnion
         return null;
     }
 
-    public static function newFromXdr($discriminator): static
+    public static function newFromXdr(int|bool|XdrEnum $discriminator): static
     {
         return new static($discriminator);
     }
 
-    public function setValueFromXdr($discriminator, $value)
+    public function setValueFromXdr(int|bool|XdrEnum $discriminator, mixed $value)
     {
         $this->setValue($discriminator, $value);
     }
