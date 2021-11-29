@@ -12,7 +12,7 @@ To define a union, create a class that implements the `StageRightLabs\PhpXdr\Int
 - `getXdrValueType(): string`: A string that represents the data type of the implied value, aka the selected arm.  This can either be one of the primitive constants, or the name of a custom class that implements an XDR interface.
 - `getXdrValueLength(): ?int`:  If the value type requires a specified length return that here.  Otherwise return null.
 - `static function newFromXdr($discriminator): static`:  Create a new instance of the class. The decoded discriminator value is the only provided parameter. 
-- `setValueFromXdr($value)`:  Set the implied value of the union after a class instance has been instantiated.
+- `setValueFromXdr(int|bool|XdrEnum $discriminator, mixed $value): void`:  Set the implied value of the union after a class instance has been instantiated.
 
 The spec requires that the value type must be a known ARM, otherwise the data structure is invalid and won't translate. It is possible to have a default value type for a union but this is the responsibility of the implementing class.
 
