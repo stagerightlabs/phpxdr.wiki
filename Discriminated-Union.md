@@ -1,18 +1,18 @@
 A discriminated union is arguable the most useful XDR data structure, and perhaps also the hardest to understand. An XDR union consists of a 'discriminator' and a value.  
 
-The discriminant is used to determine the value type.  With only four bytes it can only be an integer, unsigned integer, boolean or an enum. 
+The discriminator is used to determine the value type.  With only four bytes it can only be an integer, unsigned integer, boolean or an enum. 
 
-The union value can be of any XDR type. It is the responsibility of the user to determine the type based on the value of the discriminant. The options are sometimes referred to as 'arms'.
+The union value can be any XDR type. It is the responsibility of the user to define the types for each valid value of the discriminator. The spec refers to these type options as 'arms'.
 
 To define a union, create a class that implements the `StageRightLabs\PhpXdr\Interfaces\XdrUnion` interface.  This interface has seven methods: 
 
 - `getXdrDiscriminator(): int|bool|XdrEnum`: Return the value of the discriminant. 
 - `static function getXdrDiscriminatorType(): string`: Return a string that represents the type of discriminant: `XDR::INT`, `XDR::UINT`, `XDR::BOOL`, or the name of a class that implements the `XdrEnum` interface. 
+- `static getXdrArms(): array`: A static method that returns an array representing the 'arms' of the union. The array keys are discriminator values and the values are the corresponding types. 
 - `getXdrValue(): mixed`: Return the value of the union.
-- `getXdrValueType(): string`: A string that represents the data type of the implied value, aka the selected arm.  This can either be one of the primitive constants, or the name of a custom class that implements an XDR interface.
-- `getXdrValueLength(): ?int`:  If the value type requires a specified length return that here.  Otherwise return null.
+- `static getXdrDiscriminatedValueType(int|bool|XdrEnum $discriminator): string`: Return the value type for a given discriminator as defined in the arms array. This can either be one of the primitive constants, or the name of a custom class that implements an XDR interface.
+- `static getXdrDiscriminatedValueLength(int|bool|XdrEnum $discriminator): ?int`:  If a discriminated value type requires a specified length return that here. Otherwise return null.
 - `static newFromXdr(int|bool|XdrEnum $discriminator): static`:  Create a new instance of the class. The decoded discriminator value is the only provided parameter. 
-- `setValueFromXdr(int|bool|XdrEnum $discriminator, mixed $value): void`:  Set the value of the union after a class instance has been instantiated.
 
 The spec requires that the value type must be a known arm, otherwise the data structure is invalid and won't translate. It is possible to have a default value type for a union but this is the responsibility of the implementing class.
 
@@ -24,6 +24,14 @@ use StageRightLabs\PhpXdr\Interfaces\XdrUnion;
 
 class NameOrNumber implements XdrUnion
 {
+    public static function getXdrArms(): array
+    {
+        return [
+            10 => XDR::STRING,
+            20 => XDR::INT,
+        ];
+    }
+
     public function getXdrDiscriminator(): int|bool|XdrEnum
     {
         return $this->type;
@@ -39,13 +47,13 @@ class NameOrNumber implements XdrUnion
         return $this->getValue();
     }
 
-    public function getXdrValueType(): string
+    public static function getXdrDiscriminatedValueType(int|bool|XdrEnum $discriminator): string
     {
-        if (array_key_exists($this->type, $this->union)) {
-            return $this->arms[$this->type];
+        if ($discriminator instanceof XdrEnum) {
+            $discriminator = $discriminator->getXdrValue();
         }
 
-        return $this->arms[self::DEFAULT];
+        return self::getXdrArms()[$discriminator];
     }
 
     public function getXdrValueLength(): ?int
@@ -66,11 +74,6 @@ class NameOrNumber implements XdrUnion
     // The methods below are not required by the interface
 
     const DEFAULT = 20;
-
-    protected $arms = [
-        10 => XDR::STRING,
-        20 => XDR::INT,
-    ];
     
     public function __construct(public ?int $type = null, protected ?mixed $value = null)
     {
