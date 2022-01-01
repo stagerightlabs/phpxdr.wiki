@@ -24,14 +24,6 @@ use StageRightLabs\PhpXdr\Interfaces\XdrUnion;
 
 class NameOrNumber implements XdrUnion
 {
-    public static function getXdrArms(): array
-    {
-        return [
-            10 => XDR::STRING,
-            20 => XDR::INT,
-        ];
-    }
-
     public function getXdrDiscriminator(): int|bool|XdrEnum
     {
         return $this->type;
@@ -42,9 +34,12 @@ class NameOrNumber implements XdrUnion
         return XDR::INT;
     }
 
-    public function getXdrValue(): mixed
+    public static function getXdrArms(): array
     {
-        return $this->getValue();
+        return [
+            10 => XDR::STRING,
+            20 => XDR::INT,
+        ];
     }
 
     public static function getXdrDiscriminatedValueType(int|bool|XdrEnum $discriminator): string
@@ -56,19 +51,19 @@ class NameOrNumber implements XdrUnion
         return self::getXdrArms()[$discriminator];
     }
 
-    public function getXdrValueLength(): ?int
+    public static function getXdrDiscriminatedValueLength(int|bool|XdrEnum $discriminator): ?int
     {
         return null;
     }
 
-    public static function newFromXdr(int|bool|XdrEnum $discriminator): static
+    public function getXdrValue(): mixed
     {
-        return new static($discriminator);
+        return $this->getValue();
     }
 
-    public function setValueFromXdr(int|bool|XdrEnum $discriminator, mixed $value)
+    public static function newFromXdr(int|bool|XdrEnum $discriminator, mixed $value): static
     {
-        $this->setValue($discriminator, $value);
+        return new static($discriminator, $value);
     }
 
     // The methods below are not required by the interface
@@ -81,7 +76,7 @@ class NameOrNumber implements XdrUnion
         $this->value = $value;
     }
 
-    public function setValue($type, $value): void
+    public function setValue(int $type, mixed $value): void
     {
         $this->type = $type;
         $this->value = $value;
