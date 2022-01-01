@@ -6,13 +6,13 @@ The union value can be any XDR type. It is the responsibility of the user to def
 
 To define a union, create a class that implements the `StageRightLabs\PhpXdr\Interfaces\XdrUnion` interface.  This interface has seven methods: 
 
-- `static getXdrArms(): array`: A static method that returns an array representing the 'arms' of the union. The array keys are discriminator values and the values are the corresponding types. 
-- `getXdrDiscriminator(): int|bool|XdrEnum`: Return the value of the discriminant. 
+- `getXdrDiscriminator(): int|bool|XdrEnum`: Return the discriminator. 
 - `static function getXdrDiscriminatorType(): string`: Return a string that represents the type of discriminant: `XDR::INT`, `XDR::UINT`, `XDR::BOOL`, or the name of a class that implements the `XdrEnum` interface. 
+- `static getXdrArms(): array`: A static method that returns an array representing the 'arms' of the union. The array keys are discriminator values and the values are the corresponding types. 
+- `static getXdrDiscriminatedValueType(int|bool|XdrEnum $discriminator): string`: Return the value type for a discriminator as defined in the arms array. This can either be one of the primitive constants or the name of a custom class that implements an XDR interface.
+- `static getXdrDiscriminatedValueLength(int|bool|XdrEnum $discriminator): ?int`: If a discriminated value type requires a specified length return that here. Otherwise return null.
 - `getXdrValue(): mixed`: Return the value of the union.
-- `static getXdrDiscriminatedValueType(int|bool|XdrEnum $discriminator): string`: Return the value type for a given discriminator as defined in the arms array. This can either be one of the primitive constants, or the name of a custom class that implements an XDR interface.
-- `static getXdrDiscriminatedValueLength(int|bool|XdrEnum $discriminator): ?int`:  If a discriminated value type requires a specified length return that here. Otherwise return null.
-- `static newFromXdr(int|bool|XdrEnum $discriminator): static`:  Create a new instance of the class. The decoded discriminator value is the only provided parameter. 
+- `static newFromXdr(int|bool|XdrEnum $discriminator): static`: Create a new instance of the class. The decoded discriminator value is the only provided parameter. 
 
 The spec requires that the value type must be a known arm, otherwise the data structure is invalid and won't translate. It is possible to have a default value type for a union but this is the responsibility of the implementing class.
 
