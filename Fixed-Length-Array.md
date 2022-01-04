@@ -3,7 +3,7 @@ An XDR array is a collection of XDR entities, much like you might see in any pro
 To facilitate the conversion to and from XDR this package requires that you wrap your array in a class object that implements the `StageRightLabs\PhpXdr\Interfaces\XdrArray` interface.  This interface has five methods: 
 
 - `getXdrArray(): array`: Return the underlying array that contains the data of interest. 
-- `static getXdrFixedCount(): ?int`: Returns the intended fixed number of array elements.  Returning null indicates that this should be treated as a Variable Length array instead. 
+- `static getXdrLength(): ?int`: Returns the intended fixed number of array elements.  Returning null indicates that this should be treated as a [variable length array](Variable-Length-Array) array instead. 
 - `static getXdrType(): string`: A string representing the type of data stored in the array.  This can either be one of the primitive constants, or the name of a custom class that implements an XDR interface. 
 - `static getXdrTypeLength(): ?int`: If the array data type requires a specified length it can be declared here.  Otherwise return null. 
 - `static newFromXdr(array $arr): static`: Return a new instance of the class. The decoded array is passed in as the only parameter. 
@@ -25,7 +25,7 @@ class TopThree implements XdrArray
         return $this->list;
     }
 
-    public static function getXdrFixedCount(): ?int
+    public static function getXdrLength(): ?int
     {
         return 3;
     }
