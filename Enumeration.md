@@ -4,9 +4,9 @@ Imagine we have a value that can only be one of three things: rock, paper or sci
 
 We can use a PHP class to represent an enumeration by implementing the `StageRightLabs\PhpXdr\Interfaces\XdrEnum` interface.  This interface requires the implementation of three methods: 
 
-- `getXdrValue(): int`: Returns the integer value of the selected item. 
+- `getXdrSelection(): int`: Returns the integer value of the selected item. 
 - `static newFromXdr(int $value): static`: A static method that instantiates a new instance of the class.  The decoded integer value is provided as the sole parameter. 
-- `isValidXdrValue(int $value): bool`: A method for verifying that a given integer is a valid enumeration member. 
+- `isValidXdrSelection(int $value): bool`: A method for verifying that a given integer is a valid enumeration member. 
 
 For example: 
 
@@ -24,7 +24,7 @@ class RockPaperScissors implements XdrEnum
         $this->selection = $selection;
     }
 
-    public function getXdrValue(): int
+    public function getXdrSelection(): int
     {
         return $this->selection;
     }
@@ -34,7 +34,7 @@ class RockPaperScissors implements XdrEnum
         return new static($value); 
     }
 
-    public function isValidXdrValue(int $value): bool
+    public function isValidXdrSelection(int $value): bool
     {
         return in_array($value, [
             self::ROCK,
