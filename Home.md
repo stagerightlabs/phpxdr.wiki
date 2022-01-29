@@ -44,4 +44,6 @@ From [the PHP manual](https://www.php.net/manual/en/language.types.integer.php):
 
 > 64-bit platforms usually have a maximum value of about 9E18, except on Windows prior to PHP 7, where it was always 32 bit.
 
+Due to limitations of the language it is not possible for this package to determine if you are attempting to encode an integer value that exceeds the applicable bounds. By default PHP will automatically convert the number into a float.  If you attempt to cast it to an int, the value will wrap around: `PHP_INT_MAX` + 1 = `PHP_INT_MIN`. 
+
 This package provides a [reference implementation](https://github.com/stagerightlabs/phpxdr/blob/df2ec11aa32ed44ca3c708b23766b4789e4f0993/tests/TypeDefTest.php) of a Brick/Math `BigInteger` class that can be interpreted as XDR.
