@@ -23,6 +23,11 @@ use StageRightLabs\PhpXdr\Interfaces\XdrUnion;
 
 class NameOrNumber implements XdrUnion
 {
+    protected static $arms = [
+        10 => XDR::STRING,
+        20 => XDR::INT,
+    ;
+
     public function getXdrDiscriminator(): int|bool|XdrEnum
     {
         return $this->type;
@@ -33,24 +38,12 @@ class NameOrNumber implements XdrUnion
         return XDR::INT;
     }
 
-    public static function getXdrArms(): array
+    public static function getXdrType(int $discriminator): string
     {
-        return [
-            10 => XDR::STRING,
-            20 => XDR::INT,
-        ];
+        return self::$arms[$discriminator];
     }
 
-    public static function getXdrDiscriminatedValueType(int|bool|XdrEnum $discriminator): string
-    {
-        if ($discriminator instanceof XdrEnum) {
-            $discriminator = $discriminator->getXdrValue();
-        }
-
-        return self::getXdrArms()[$discriminator];
-    }
-
-    public static function getXdrDiscriminatedValueLength(int|bool|XdrEnum $discriminator): ?int
+    public static function getXdrLength(int $discriminator): ?int
     {
         return null;
     }
@@ -60,7 +53,7 @@ class NameOrNumber implements XdrUnion
         return $this->getValue();
     }
 
-    public static function newFromXdr(int|bool|XdrEnum $discriminator, mixed $value): static
+    public static function newFromXdr(int $discriminator, mixed $value): static
     {
         return new static($discriminator, $value);
     }
